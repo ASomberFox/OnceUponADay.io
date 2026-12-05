@@ -107,6 +107,9 @@ function ImageTween(layer=0, xFrom=0, yFrom=0, xTo=0, yTo=0, xScaleFrom=1, yScal
 
 }
 
+// Note: AK has each character location strictly defined "name=..., name2=..." might add a future location optional parameter to allow for shifting of the characters.
+// Note2: AK in chapter 12+ changed there system to "charslot" see level_main_12-03_beg.txt for reference.
+// Note3: "charslot" now includes slots l, m, r, and animation controls to allow for the more dynamic character animations and placements.
 function Character(focus=null, fadetime=0, chaining=true, ...characters) {
     $('Container').style.opacity = 1;
     blocked = chaining;
@@ -246,9 +249,7 @@ function loadData(data) {
     let retu = new Image();
     retu.className = data.type;
     retu.id = data.name;
-    retu.alt = data.name + "_" + data.state;
     retu.src = data.path;
-    retu.style.transform = data.transformation;
     retu.style.visibility = "hidden";
     return retu;
 }
